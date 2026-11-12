@@ -15,7 +15,7 @@ import { ScrubBar } from './components/ScrubBar';
 import { PRESET_GRAPHS } from './engine/presets';
 import { ALGORITHM_META } from './engine/pseudocode';
 import { compileTrace } from './engine/traceRunner';
-import type { AlgorithmId, Graph } from './engine/types';
+import type { AlgorithmId, Graph, GraphNode } from './engine/types';
 import { stepForceLayout } from './layout/forceLayout';
 
 function cloneGraph(g: Graph): Graph {
@@ -168,7 +168,7 @@ export const App: React.FC = () => {
 
   const handleRunForceBurst = () => {
     setGraph((prev) => {
-      let nodes = prev.nodes.map((n) => ({ ...n, pinned: false }));
+      let nodes: GraphNode[] = prev.nodes.map((n) => ({ ...n, pinned: false }));
       for (let i = 0; i < 45; i++) {
         nodes = stepForceLayout(nodes, prev.edges, { width: 780, height: 480 });
       }
